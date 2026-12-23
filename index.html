@@ -1,14 +1,209 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Title of the document</title>
-</head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bismib.ai — Chat Environment</title>
+    <!-- Using Inter font for clean, modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables for clean green theme (adjust exact hex here) */
+        :root {
+            --brand-green: #10B981;
+            --brand-green-dark: #059669;
+            --brand-green-light: #D1FAE5;
 
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --accent-color: var(--brand-green);
+            --accent-hover: var(--brand-green-dark);
+            --badge-bg: var(--brand-green-light);
+            --badge-text: var(--brand-green-dark);
+            --border-color: #e2e8f0;
+            --dot-color: var(--brand-green);
+            --bg-glow: rgba(16, 185, 129, 0.12);
+        }
+
+        /* Optional dark mode support based on system preference */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #0f172a;
+                --card-bg: #1e293b;
+                --text-primary: #f8fafc;
+                --text-secondary: #94a3b8;
+                --accent-color: var(--brand-green);
+                --accent-hover: #34d399;
+                --badge-bg: rgba(16, 185, 129, 0.18);
+                --badge-text: var(--brand-green-light);
+                --border-color: #334155;
+                --bg-glow: rgba(16, 185, 129, 0.15);
+            }
+        }
+
+        /* Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 0%, var(--bg-glow) 0%, transparent 60%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Focus states using brand green */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--brand-green);
+            outline-offset: 2px;
+        }
+
+        /* Centered Hero Container */
+        .hero-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1.25rem;
+            padding: 3rem 2rem;
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease;
+        }
+
+        /* Status Badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 0.4rem 0.9rem;
+            border-radius: 9999px;
+            margin-bottom: 1.5rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--dot-color);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.9); }
+        }
+
+        /* Typography */
+        .brand-name {
+            font-size: clamp(2.25rem, 6vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .brand-name span {
+            color: var(--accent-color);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .sub-note {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            opacity: 0.85;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Optional link styling */
+        .hero-link {
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.15s ease;
+        }
+
+        .hero-link:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 2rem;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            opacity: 0.75;
+        }
+
+        @media (max-width: 480px) {
+            .hero-card {
+                padding: 2.25rem 1.5rem;
+            }
+        }
+    </style>
+</head>
 <body>
-The content of the document......
+
+    <main class="hero-card">
+        <!-- Status Badge -->
+        <div class="badge">
+            <span class="status-dot"></span>
+            Test Environment
+        </div>
+
+        <!-- Brand Name -->
+        <h1 class="brand-name">bismib<span>.ai</span></h1>
+
+        <!-- Subtitles -->
+        <p class="subtitle">AI-powered solutions — coming soon</p>
+        <p class="sub-note">Testing chat support integration</p>
+
+        <a href="https://bismib.ai" class="hero-link" target="_blank" rel="noopener noreferrer">Visit bismib.ai &rarr;</a>
+    </main>
+
+    <footer>
+        bismib.ai — Chat Support Test Environment
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- PASTE YOUR CHAT SUPPORT WIDGET SCRIPT TAG BELOW THIS COMMENT        -->
+    <!-- Example:                                                            -->
+    <!-- <script src="https://your-chat-provider.com/widget.js" async></script> -->
+    <!-- =================================================================== -->
 
   <script src="https://chat.bismib.ai/widget.js?key=od_live_0IJfTVbgGLz8YHkbahS6lUaR" async></script>
-
+  
 </body>
-
 </html>
